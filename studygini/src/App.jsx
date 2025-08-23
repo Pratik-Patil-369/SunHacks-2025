@@ -8,6 +8,7 @@ import FlashcardInterface from './components/FlashcardInterface';
 import QuizInterface from './components/QuizInterface';
 import FlashcardProgress from './components/FlashcardProgress';
 import QuizProgress from './components/QuizProgress';
+import AITutor from './components/AITutor';
 import { flashcards } from './data/flashcards';
 import { quizQuestions } from './data/quizQuestions';
 import { ArrowLeft } from 'lucide-react';
@@ -34,6 +35,7 @@ const App = () => {
   });
   const [flashcardAnswers, setFlashcardAnswers] = useState({});
   const [sessionCompleted, setSessionCompleted] = useState(false);
+  const [showAITutor, setShowAITutor] = useState(false);
 
   // Quiz Functions
   const handleQuizTabClick = () => {
@@ -319,21 +321,32 @@ const App = () => {
         <div className="flex-1 flex">
           {/* Main Content Area */}
           <div className="flex-1 p-6">
-            {/* Study Stats */}
-            <StudyStats />
+            {showAITutor ? (
+              <div className="h-full">
+                <AITutor onBack={() => setShowAITutor(false)} />
+              </div>
+            ) : (
+              <>
+                {/* Study Stats */}
+                <StudyStats />
 
-            {/* Document Viewer */}
-            <DocumentViewer
-              currentPage={currentPage}
-              totalPages={totalPages}
-            />
+                {/* Document Viewer */}
+                <DocumentViewer
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                />
+              </>
+            )}
           </div>
 
           {/* Right Panel - Study Tools */}
-          <StudyTools
-            setShowFlashcards={setShowFlashcards}
-            setShowQuiz={setShowQuiz}
-          />
+          {!showAITutor && (
+            <StudyTools
+              setShowFlashcards={setShowFlashcards}
+              setShowQuiz={setShowQuiz}
+              setShowAITutor={setShowAITutor}
+            />
+          )}
         </div>
       </div>
     </div>

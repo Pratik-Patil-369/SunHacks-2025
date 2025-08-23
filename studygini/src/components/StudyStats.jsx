@@ -1,16 +1,14 @@
 import React from 'react';
-import { Award, RefreshCw, Target, Clock } from 'lucide-react';
+import { Award, RefreshCw } from 'lucide-react';
 
 const StudyStats = () => {
   const studyStats = [
     { label: 'Study Streak', value: '12 days', icon: Award },
-    { label: 'Cards Reviewed', value: '247', icon: RefreshCw },
-    { label: 'Accuracy', value: '89%', icon: Target },
-    { label: 'Time Today', value: '2h 15m', icon: Clock }
+    { label: 'Cards Reviewed', value: '247', icon: RefreshCw }
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-4 mb-6">
+    <div className="grid grid-cols-2 gap-4 mb-6">
       {studyStats.map((stat, index) => (
         <div key={index} className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
           <div className="flex items-center gap-3">
