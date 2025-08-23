@@ -14,7 +14,7 @@ import { quizQuestions } from './data/quizQuestions';
 import { ArrowLeft } from 'lucide-react';
 
 const App = () => {
-  const [selectedDeck, setSelectedDeck] = useState('Physics Chapter 12');
+  const [selectedDeck, setSelectedDeck] = useState('New Chat');
   const [activeTab, setActiveTab] = useState('Study');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [currentPage, setCurrentPage] = useState(12);
@@ -36,6 +36,7 @@ const App = () => {
   const [flashcardAnswers, setFlashcardAnswers] = useState({});
   const [sessionCompleted, setSessionCompleted] = useState(false);
   const [showAITutor, setShowAITutor] = useState(false);
+  const [uploadedFileName, setUploadedFileName] = useState(null);
 
   // Quiz Functions
   const handleQuizTabClick = () => {
@@ -312,7 +313,7 @@ const App = () => {
       <div className="flex-1 flex flex-col">
         {/* Top Bar */}
         <TopBar
-          selectedDeck={selectedDeck}
+          selectedDeck={uploadedFileName || selectedDeck}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           handleQuizTabClick={handleQuizTabClick}
@@ -334,6 +335,8 @@ const App = () => {
                 <DocumentViewer
                   currentPage={currentPage}
                   totalPages={totalPages}
+                  onFileUpload={(fileName) => setUploadedFileName(fileName)}
+                  onFileRemove={() => setUploadedFileName(null)}
                 />
               </>
             )}

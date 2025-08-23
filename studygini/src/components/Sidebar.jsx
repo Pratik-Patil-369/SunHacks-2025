@@ -139,12 +139,21 @@ const Sidebar = ({
             <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center shadow-lg">
               <Lightbulb size={16} className="text-white" />
             </div>
-            {sidebarOpen && (
-              <div>
-                <h1 className="text-lg font-bold text-white">StudyGenie</h1>
-                <p className="text-xs text-gray-400">AI Learning Assistant</p>
-              </div>
-            )}
+                         {sidebarOpen && (
+               <div>
+                 <h1 className="text-xl font-black text-white tracking-wide" style={{ 
+                   fontFamily: 'system-ui, -apple-system, sans-serif',
+                   textShadow: '0 2px 4px rgba(0,0,0,0.3)',
+                   background: 'linear-gradient(135deg, #fbbf24, #f59e0b)',
+                   WebkitBackgroundClip: 'text',
+                   WebkitTextFillColor: 'transparent',
+                   backgroundClip: 'text'
+                 }}>
+                   गुरुजीNi
+                 </h1>
+                 <p className="text-xs text-gray-400">AI Learning Assistant</p>
+               </div>
+             )}
           </div>
           <button 
             onClick={() => setSidebarOpen(!sidebarOpen)}

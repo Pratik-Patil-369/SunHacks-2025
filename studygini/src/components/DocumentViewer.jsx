@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Search, RotateCcw, FileText, Upload, X, Eye, Download } from 'lucide-react';
 
-const DocumentViewer = ({ currentPage, totalPages }) => {
+const DocumentViewer = ({ currentPage, totalPages, onFileUpload, onFileRemove }) => {
   const [uploadedFile, setUploadedFile] = useState(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [filePreview, setFilePreview] = useState(null);
@@ -25,6 +25,11 @@ const DocumentViewer = ({ currentPage, totalPages }) => {
       // Create preview URL for the file
       const previewUrl = URL.createObjectURL(file);
       setFilePreview(previewUrl);
+      
+      // Notify parent component about file upload
+      if (onFileUpload) {
+        onFileUpload(file.name);
+      }
       
       // Simulate loading time for better UX
       setTimeout(() => {
@@ -69,6 +74,11 @@ const DocumentViewer = ({ currentPage, totalPages }) => {
     setPreviewError(false);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
+    }
+    
+    // Notify parent component about file removal
+    if (onFileRemove) {
+      onFileRemove();
     }
   };
 
